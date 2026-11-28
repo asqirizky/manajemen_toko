@@ -1,0 +1,136 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+#sidebar {
+    width: 5.5rem;
+    transition: width 300ms ease-in-out;
+}
+
+#content {
+    padding-left: 5.5rem;
+    transition: padding-left 300ms ease-in-out;
+}
+
+#sidebar-overlay {
+    display: none;
+}
+
+html.sidebar-open #sidebar {
+    width: 16rem;
+}
+
+@media (min-width: 1024px) {
+    html.sidebar-open #content {
+        padding-left: 16rem;
+    }
+}
+
+@media (max-width: 1023.98px) {
+    html.sidebar-open #content {
+        padding-left: 0;
+    }
+
+    html.sidebar-open #sidebar-overlay {
+        display: block;
+    }
+}
+
+#content > header {
+    margin: 0.75rem 0.75rem 0 0;
+    transition: margin-left 300ms ease-in-out;
+}
+
+@media (max-width: 1023.98px) {
+    html.sidebar-open #content > header {
+        margin-left: 0.75rem;
+    }
+}
+
+#sidebar .brand-logo,
+#sidebar .brand-title,
+#sidebar .nav-label,
+#sidebar .menu-label,
+#sidebar .user-meta {
+    overflow: hidden;
+    white-space: nowrap;
+    transition: opacity 200ms ease, max-width 300ms ease;
+}
+
+#sidebar .brand-logo {
+    max-width: 2.25rem;
+}
+
+#sidebar .brand-title {
+    max-width: 12rem;
+}
+
+#sidebar .nav-label,
+#sidebar .menu-label {
+    max-width: 8rem;
+}
+
+#sidebar .user-meta {
+    max-width: 12rem;
+}
+
+html:not(.sidebar-open) #sidebar .brand-logo,
+html:not(.sidebar-open) #sidebar .brand-title,
+html:not(.sidebar-open) #sidebar .nav-label,
+html:not(.sidebar-open) #sidebar .menu-label,
+html:not(.sidebar-open) #sidebar .user-meta {
+    max-width: 0;
+    opacity: 0;
+}
+
+html:not(.sidebar-open) #sidebar .menu-label {
+    height: 0;
+    margin: 0;
+    padding: 0;
+}
+
+html:not(.sidebar-open) #sidebar .sidebar-header {
+    gap: 0;
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+html:not(.sidebar-open) #sidebar .sidebar-toggle {
+    margin-left: 0;
+}
+
+html:not(.sidebar-open) #sidebar .nav-link {
+    gap: 0;
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+html:not(.sidebar-open) #sidebar .user-card {
+    gap: 0;
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #sidebar,
+    #content,
+    #content > header,
+    #sidebar .brand-logo,
+    #sidebar .brand-title,
+    #sidebar .nav-label,
+    #sidebar .menu-label,
+    #sidebar .user-meta {
+        transition: none;
+    }
+}
